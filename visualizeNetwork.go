@@ -726,7 +726,7 @@ func addTitle(log *logger.Logger, gv *gvapp) *gvapp {
  * func visualizeNetwork uses G3N to create and display a 3D model of the discovered network.
  */
 func visualizeNetwork(log *logger.Logger, databaseForRead *sql.DB, snmpTarget string, params *g.GoSNMP) *sql.DB {
-	log.Debug("visualizeNetwork %s", VISUALIZE_NETWORK_VERSION+" started")
+	log.Debug("func visualizeNetwork started")
 
 	// Retrieve the Routers table
 	routerRows, queryErr := databaseForRead.Query("SELECT RouterID, Name, Description, UpTime, Contact, Location, Services, GpsLat, GpsLong, GpsAlt FROM Routers")
@@ -754,7 +754,7 @@ func visualizeNetwork(log *logger.Logger, databaseForRead *sql.DB, snmpTarget st
 
 	glfwWin := window.Get().(*window.GlfwWindow)
 	glfwWin.SetSize(800, 800)
-	glfwWin.SetTitle("GoVisn Network Visualization in 3D - version " + VISUALIZE_NETWORK_VERSION)
+	glfwWin.SetTitle("GoVisn Network Visualization in 3D - version " + GOVISN_VERSION)
 
 	gv.Application = a
 	gv.scene = core.NewNode()
@@ -1197,7 +1197,7 @@ func visualizeNetwork(log *logger.Logger, databaseForRead *sql.DB, snmpTarget st
 		}
 	})
 
-	log.Debug("func visualizeNetwork %s ending.", VISUALIZE_NETWORK_VERSION)
+	log.Debug("func visualizeNetwork ending.")
 
 	return databaseForRead
 
